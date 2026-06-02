@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mukta Salon | Elite Hair & Aesthetic Atelier Jodhpur</title>
+    
+    <!-- Icons & Modern Typography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --salon-emerald: #0b221e;      /* Ultra Rich Dark Emerald Green */
+            --salon-sage: #163832;         /* Deep Sage for Layering */
+            --salon-rose: #dfba81;         /* Refined Champagne Rose Gold Accent */
+            --salon-cream: #faf8f5;        /* Soft Cream Velvet Background */
+            --salon-text: #2c3e3a;         /* High Contrast Olive-Charcoal Text */
+            --salon-pure: #ffffff;
+        }
+
+        /* RESET & ANTI-HORIZONTAL CLIP */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden; 
+            background-color: var(--salon-cream);
+            color: var(--salon-text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        /* FLUID ACCELERATED ANIMATION SYSTEM */
+        .reveal-fluid {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-fluid.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* FLOATING ARCH NAV BAR */
+        nav {
+            position: fixed;
+            top: 0; left: 0; 
+            width: 100%;
+            padding: 25px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(11, 34, 30, 0.06);
+            transition: all 0.4s ease;
+        }
+
+        .nav-scrolled {
+            padding: 15px 6%;
+            box-shadow: 0 10px 30px rgba(11, 34, 30, 0.04);
+        }
+
+        .salon-logo {
+            text-decoration: none;
+            color: var(--salon-emerald);
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .salon-logo span {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.55rem;
+            color: var(--salon-rose);
+            letter-spacing: 4px;
+            margin-top: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(20px, 3vw, 40px);
+        }
+        .nav-links a {
+            color: var(--salon-emerald);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 1px;
+            background-color: var(--salon-rose);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* THE SIGNATURE EMERALD BUTTON */
+        .btn-signature {
+            padding: 18px 36px;
+            background: var(--salon-emerald);
+            color: var(--salon-cream);
+            border: 1px solid var(--salon-emerald);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .btn-signature::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: var(--salon-rose);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+        .btn-signature:hover::before { left: 0; }
+        .btn-signature:hover { color: var(--salon-emerald); border-color: var(--salon-rose); }
+
+        .btn-signature-outline {
+            background: transparent;
+            color: var(--salon-emerald);
+            border: 1px solid rgba(11, 34, 30, 0.2);
+        }
+        .btn-signature-outline:hover {
+            color: var(--salon-cream);
+            background: var(--salon-emerald);
+            border-color: var(--salon-emerald);
+        }
+
+        /* ASYMMETRICAL LUXURY HERO SEGMENT */
+        .hero-canvas {
+            min-height: 100vh;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            padding: 140px 6% 80px 6%;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-caption-block { max-width: 680px; }
+        .hero-tagline {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--salon-rose);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .hero-canvas h1 {
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            color: var(--salon-emerald);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .hero-canvas h1 em {
+            font-family: 'Cinzel', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--salon-rose);
+        }
+        .hero-canvas p {
+            font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+            line-height: 1.8;
+            color: var(--salon-text);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        /* Hero Image Arch Frame Animation */
+        .hero-art-frame {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            border-radius: 200px 200px 0 0; /* Premium Aesthetic Arch */
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(11, 34, 30, 0.08);
+        }
+        .hero-art-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.08);
+            animation: slowPan 8s infinite alternate ease-in-out;
+        }
+        @keyframes slowPan {
+            0% { transform: scale(1.05) translateY(0); }
+            100% { transform: scale(1.12) translateY(-10px); }
+        }
+
+        /* SECTION HEADERS */
+        .wrapper {
+            padding: 120px 6%;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .vibe-heading {
+            margin-bottom: 80px;
+            text-align: left;
+            position: relative;
+        }
+        .vibe-heading span {
+            color: var(--salon-rose);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .vibe-heading h2 {
+            font-size: clamp(1.8rem, 3.5vw, 3rem);
+            font-weight: 600;
+            color: var(--salon-emerald);
+            text-transform: uppercase;
+        }
+
+        /* ALTERNATING ASYMMETRICAL SERVICE RENDER */
+        .asym-row {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+        .asym-row.reverse {
+            grid-template-columns: 1.1fr 1fr;
+        }
+        .asym-visual-box {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            background: var(--salon-sage);
+        }
+        .asym-visual-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.6s ease;
+        }
+        .asym-text-box {
+            padding: 20px 0;
+        }
+        .asym-index {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--salon-rose);
+            margin-bottom: 15px;
+            display: block;
+        }
+        .asym-text-box h3 {
+            font-size: 2rem;
+            color: var(--salon-emerald);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .asym-text-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--salon-text);
+            margin-bottom: 30px;
+        }
+
+        /* CUSTOM GLOWING CHIPS FOR REPUTATION (464 GOOGLE REVIEWS) */
+        .reputation-vault {
+            background: var(--salon-emerald);
+            color: var(--salon-cream);
+            padding: 80px 6%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .vault-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .vault-info h3 {
+            font-size: clamp(1.6rem, 3vw, 2.6rem);
+            color: var(--salon-pure);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .vault-info p {
+            color: #a4bebb;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+        .vault-counter {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(223, 186, 129, 0.2);
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        .big-number {
+            font-size: clamp(3.5rem, 6vw, 5rem);
+            font-weight: 700;
+            color: var(--salon-rose);
+            line-height: 1;
+            font-family: 'Cinzel', serif;
+        }
+        .vault-stars {
+            color: var(--salon-rose);
+            font-size: 1rem;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+        .vault-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a4bebb;
+            font-weight: 600;
+        }
+
+        /* INTERACTIVE LOOKBOOK GRID WITH TEXT REVEAL */
+        .lookbook-mosaic {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .mosaic-item {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .mosaic-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mosaic-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(11, 34, 30, 0.85) 20%, rgba(11, 34, 30, 0) 70%);
+            display: flex;
+            align-items: flex-end;
+            padding: 35px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .mosaic-item:hover img { transform: scale(1.06); }
+        .mosaic-item:hover .mosaic-overlay { opacity: 1; }
+        .mosaic-content h4 {
+            color: var(--salon-pure);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            transform: translateY(15px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mosaic-item:hover .mosaic-content h4 { transform: translateY(0); }
+        .mosaic-content span {
+            color: var(--salon-rose);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* COORDINATES STATION PANEL (SARDARPURA SPECIFIC) */
+        .coordinates-box {
+            background: var(--salon-pure);
+            border: 1px solid rgba(11, 34, 30, 0.06);
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(11, 34, 30, 0.03);
+        }
+        .coord-info {
+            padding: 60px;
+        }
+        .coord-info h3 {
+            font-size: 1.8rem;
+            color: var(--salon-emerald);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        .coord-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        .coord-row i {
+            font-size: 1.1rem;
+            color: var(--salon-rose);
+            margin-top: 4px;
+        }
+        .coord-row b {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--salon-emerald);
+            margin-bottom: 6px;
+        }
+        .coord-row p {
+            color: var(--salon-text);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        .coord-actions {
+            background: var(--salon-sage);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+        .btn-action-wa {
+            background: var(--salon-rose);
+            color: var(--salon-emerald);
+            text-align: center;
+            padding: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        .btn-action-wa:hover {
+            background: var(--salon-pure);
+            color: var(--salon-emerald);
+        }
+        .btn-action-call {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--salon-pure);
+            text-align: center;
+            padding: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        .btn-action-call:hover {
+            border-color: var(--salon-rose);
+            color: var(--salon-rose);
+        }
+
+        footer {
+            background: var(--salon-emerald);
+            padding: 40px 6%;
+            text-align: center;
+            font-size: 0.7rem;
+            color: rgba(250, 248, 245, 0.4);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* OFF-CANVAS HAMBURGER MENU */
+        .menu-trigger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1002;
+        }
+        .menu-trigger span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--salon-emerald);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .panel-drawer {
+            position: fixed;
+            top: 0; right: -100%; width: 100%; height: 100vh;
+            background: var(--salon-emerald);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .panel-drawer.open { right: 0; }
+        .panel-drawer a {
+            color: var(--salon-cream);
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+        .panel-drawer a:hover { color: var(--salon-rose); }
+
+        .menu-trigger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 5px); background-color: var(--salon-cream); }
+        .menu-trigger.active span:nth-child(2) { opacity: 0; }
+        .menu-trigger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); background-color: var(--salon-cream); }
+
+        /* ==================================================
+           RESPONSIVE CONFIGURATIONS
+           ================================================== */
+        @media (max-width: 1024px) {
+            .hero-canvas { grid-template-columns: 1fr; text-align: center; padding-top: 130px; }
+            .hero-art-frame { display: none; } /* Kept clean on medium tabs */
+            .asym-row, .asym-row.reverse { grid-template-columns: 1fr; gap: 40px; }
+            .lookbook-mosaic { grid-template-columns: repeat(2, 1fr); }
+            .coordinates-box { grid-template-columns: 1fr; }
+            .vault-grid { grid-template-columns: 1fr; text-align: center; }
+            .vault-counter { max-width: 400px; margin: 0 auto; width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 6%; }
+            .nav-links, .nav-btn-holder { display: none; }
+            .menu-trigger { display: flex; }
+            .wrapper { padding: 70px 6%; }
+            .vibe-heading { margin-bottom: 50px; }
+            .asym-visual-box { height: 350px; }
+            .lookbook-mosaic { grid-template-columns: 1fr; }
+            .coord-info, .coord-actions { padding: 40px 25px; }
+
+            /* Mobile Bottom Lock Action Bar */
+            .sticky-dock-bar {
+                position: fixed;
+                bottom: 0; left: 0; width: 100%;
+                background: var(--salon-pure);
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                z-index: 999;
+                border-top: 1px solid rgba(11, 34, 30, 0.08);
+            }
+            .sticky-dock-bar a {
+                padding: 18px;
+                text-align: center;
+                text-decoration: none;
+                color: var(--salon-emerald);
+                font-weight: 700;
+                font-size: 0.75rem;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+            }
+            .sticky-dock-bar .dock-call { background: #f2ede4; }
+            .sticky-dock-bar .dock-wa { background: var(--salon-emerald); color: var(--salon-cream); }
+
+            body { padding-bottom: 60px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Arch Navbar -->
+    <nav id="navbar">
+        <a href="#" class="salon-logo">
+            Mukta
+            <span>Elite Salon Atelier</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="#experience">The Experience</a>
+            <a href="#reputation">The Reputation</a>
+            <a href="#mosaic">Atelier Looks</a>
+            <a href="#coordinates">Connect</a>
+        </div>
+
+        <div class="nav-btn-holder">
+            <a href="tel:+919511330208" class="btn-signature btn-signature-outline" style="padding: 12px 24px; font-size: 0.7rem;">Call Desk</a>
+        </div>
+
+        <div class="menu-trigger" id="menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Off-Canvas Panel Drawer Menu -->
+    <div class="panel-drawer" id="panel-menu">
+        <a href="#experience" class="panel-link">The Experience</a>
+        <a href="#reputation" class="panel-link">The Reputation</a>
+        <a href="#mosaic" class="panel-link">Atelier Looks</a>
+        <a href="#coordinates" class="panel-link">Connect</a>
+    </div>
+
+    <!-- Asymmetrical Luxury Hero Segment -->
+    <section class="hero-canvas">
+        <div class="hero-caption-block">
+            <span class="hero-tagline">Sardarpura's Signature Beauty Hub</span>
+            <h1>Couture Haircuts. <em>Flawless Artistry.</em></h1>
+            <p>Step into Mukta Salon. Jodhpur's premier lifestyle aesthetic destination, crafting unmatched structural hair makeovers, high-contrast global updates, and elite personal styling protocols.</p>
+            <a href="https://wa.me/919511330208?text=Hello%20Mukta%20Salon!%20I%20want%20to%20enquire%20about%20your%20Signature%20Services%20and%20reserve%20a%20slot." target="_blank" class="btn-signature">
+                <i class="fab fa-whatsapp"></i> Reserve Your Session
+            </a>
+        </div>
+        <div class="hero-art-frame">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" alt="Mukta Salon Editorial Session">
+        </div>
+    </section>
+
+    <!-- Alternating Asymmetrical Layout Experience Section -->
+    <section id="experience" class="wrapper reveal-fluid">
+        <div class="vibe-heading">
+            <span>The Craft Architecture</span>
+            <h2>Our Signature Disciplines</h2>
+        </div>
+
+        <!-- Row 1: Hair Architecture -->
+        <div class="asym-row">
+            <div class="asym-visual-box">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=700&auto=format&fit=crop" alt="Precision Haircraft Mukta Salon">
+            </div>
+            <div class="asym-text-box">
+                <span class="asym-index">01 //</span>
+                <h3>High-Definition Haircraft</h3>
+                <p>From advanced structural contour cuts to specialized international color transitions like Balayage and Sombre. Our stylists sculpt styles matched specifically to your organic silhouette.</p>
+                <a href="tel:+919511330208" class="btn-signature btn-signature-outline">Call To Book Hair</a>
+            </div>
+        </div>
+
+        <!-- Row 2: Skin & Cosmetics (Reversed Layout) -->
+        <div class="asym-row reverse">
+            <div class="asym-text-box">
+                <span class="asym-index">02 //</span>
+                <h3>Dermo-Skin & Bridal Luxe</h3>
+                <p>Clinical hydration therapies, flawless high-definition cosmetic procedures, and comprehensive grooming layouts executed in complete sterile sanctuary environments.</p>
+                <a href="https://wa.me/919511330208?text=Hello%20Mukta%20Salon!%20I%20want%20to%20know%20about%20your%20Skin%20Care%20and%20Bridal%20Packages." target="_blank" class="btn-signature">Explore Packages</a>
+            </div>
+            <div class="asym-visual-box">
+                <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=700&auto=format&fit=crop" alt="Elite Cosmetics Mukta Salon">
+            </div>
+        </div>
+    </section>
+
+    <!-- Glowing Custom Reputation Vault (464 Reviews) -->
+    <section id="reputation" class="wrapper reveal-fluid" style="padding-top: 0;">
+        <div class="reputation-vault">
+            <div class="vault-grid">
+                <div class="vault-info">
+                    <h3>An Unmatched Legacy On 1st C Road</h3>
+                    <p>Commanding an exceptional 4.6-Star standing verified across 464+ meticulous local clients. Our commitment to high-end ingredient sourcing, precision customer workflows, and luxury execution makes us Sardarpura's landmark destination.</p>
+                </div>
+                <div class="vault-counter">
+                    <div class="big-number">4.6</div>
+                    <div class="vault-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="vault-label">464 Google Reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Reveal Image Mosaic Lookbook -->
+    <section id="mosaic" class="wrapper reveal-fluid">
+        <div class="vibe-heading">
+            <span>Visual Exhibits</span>
+            <h2>The Atelier Lookbook</h2>
+        </div>
+
+        <div class="lookbook-mosaic">
+            <div class="mosaic-item">
+                <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?q=80&w=600&auto=format&fit=crop" alt="Structural Cut Look">
+                <div class="mosaic-overlay">
+                    <div class="mosaic-content">
+                        <h4>Structural Cuts</h4>
+                        <span>Avant Garde Profile</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mosaic-item">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=600&auto=format&fit=crop" alt="Global Color Swatch">
+                <div class="mosaic-overlay">
+                    <div class="mosaic-content">
+                        <h4>Chroma Balayage</h4>
+                        <span>Multi-Tonal Depth</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mosaic-item">
+                <img src="https://images.unsplash.com/photo-1605497746444-ac9da58d440a?q=80&w=600&auto=format&fit=crop" alt="Luxury Hair Spa Look">
+                <div class="mosaic-overlay">
+                    <div class="mosaic-content">
+                        <h4>Clinical Hydra-Care</h4>
+                        <span>Dermal Therapy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coordinates Station Block (Opposite Arora Chaat) -->
+    <section id="coordinates" class="wrapper reveal-fluid">
+        <div class="coordinates-box">
+            
+            <div class="coord-info">
+                <h3>Atelier Coordinates</h3>
+                
+                <div class="coord-row">
+                    <i class="fas fa-compass"></i>
+                    <p>
+                        <b>Physical Station Address</b>
+                        Showroom number 3, 1st C Rd,<br>
+                        opposite to Arrora chaat, Sardarpura,<br>
+                        Jodhpur, Rajasthan 342003
+                    </p>
+                </div>
+
+                <div class="coord-row">
+                    <i class="far fa-clock"></i>
+                    <p>
+                        <b>Operational Timeline</b>
+                        Open Everyday: 10:00 AM — 08:30 PM
+                    </p>
+                </div>
+            </div>
+
+            <div class="coord-actions">
+                <div class="coord-row" style="margin-bottom: 5px;">
+                    <i class="fas fa-id-badge" style="color: #fff;"></i>
+                    <p style="color: #fff;">
+                        <b style="color: var(--salon-rose);">Direct Concierge Line</b>
+                        +91 95113 30208
+                    </p>
+                </div>
+                <a href="https://wa.me/919511330208?text=Hello%20Mukta%20Salon!%20I%20want%20to%20enquire%20about%20your%20Signature%20Services%20and%20reserve%20a%20slot." target="_blank" class="btn-action-wa"><i class="fab fa-whatsapp"></i> WhatsApp Booking</a>
+                <a href="tel:+919511330208" class="btn-action-call"><i class="fas fa-phone-alt"></i> Call Reception</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Handheld Devices Quick Access Strip -->
+    <div class="sticky-dock-bar">
+        <a href="tel:+919511330208" class="dock-call"><i class="fas fa-phone-alt"></i> Call Atelier</a>
+        <a href="https://wa.me/919511330208?text=Hello%20Mukta%20Salon!%20I%20want%20to%20enquire%20about%20your%20Signature%20Services%20and%20reserve%20a%20slot." target="_blank" class="dock-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <!-- Minimalist Velvet Base Footer -->
+    <footer>
+        <p>&copy; 2026 Mukta Salon. Engineered for Elite Aesthetics.</p>
+    </footer>
+
+    <!-- Fluid Animation Engine & UI System Scripts -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const panelMenu = document.getElementById('panel-menu');
+        const links = document.querySelectorAll('.panel-link');
+        const navbar = document.getElementById('navbar');
+
+        // Toggle Off-Canvas Drawer Menu
+        menuBtn.addEventListener('click', () => {
+            menuBtn.classList.toggle('active');
+            panelMenu.classList.toggle('open');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menuBtn.classList.remove('active');
+                panelMenu.classList.remove('open');
+            });
+        });
+
+        // Dynamic Header Shrink Animation
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+            executeFluidReveal();
+        });
+
+        // Asymmetrical Fluid Scroll Reveal Engine
+        function executeFluidReveal() {
+            const targets = document.querySelectorAll('.reveal-fluid');
+            const windowHeight = window.innerHeight;
+            const revealThreshold = 50;
+
+            targets.forEach(target => {
+                const elementTop = target.getBoundingClientRect().top;
+                if (elementTop < windowHeight - revealThreshold) {
+                    target.classList.add('active');
+                }
+            });
+        }
+        document.addEventListener("DOMContentLoaded", executeFluidReveal);
+    </script>
+</body>
+</html>
